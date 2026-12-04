@@ -169,20 +169,21 @@ function BaseActionUtils(){
 
     }
 
-    this.openAllUrlsWithOptions = function(engine, urlsWithOptions, selection){
+    this.openAllUrlsWithOptions = function(engine, urlsWithOptions, selection, forceNewTab){
 
         chrome.runtime.sendMessage({
             action:'openAllUrls', urlsWithOptions: urlsWithOptions, "selection" : selection,
             "in_background_tab" : engine.background_tab,
+            "force_new_tab": forceNewTab === true,
         });
 
     }
 
-    this.openEngine = function(engine, selection){
+    this.openEngine = function(engine, selection, forceNewTab){
 
         var urls = [_this.createSearchUrlWithOptions(engine, selection)];
 
-        _this.openAllUrlsWithOptions(engine, urls, selection);
+        _this.openAllUrlsWithOptions(engine, urls, selection, forceNewTab);
 
     }
 

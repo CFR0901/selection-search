@@ -324,7 +324,18 @@ function Popup(options, style){
             _onClickAction(e, engine, a);
         });
 
+        a.addEventListener("mousedown", function(e){
+            _handleMiddleMouseDown(e, engine, a);
+        });
+
         a.addEventListener("auxclick", function(e){
+            // The action was already handled on mousedown. Suppress the browser's
+            // default middle-click behavior (such as opening the href a second time).
+            if(e.button === 1){
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+            }
             _onAuxClickAction(e, engine, a);
         });
     }
@@ -357,6 +368,9 @@ function Popup(options, style){
 
     function _addSubMenuEvents(engine, node, a){
 
+        a.addEventListener("mousedown", function(e){
+            _handleMiddleMouseDown(e, engine, a);
+        });
 
         a.addEventListener("click", function(e){
 
@@ -365,6 +379,11 @@ function Popup(options, style){
         });
 
         a.addEventListener("auxclick", function(e){
+            if(e.button === 1){
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+            }
             _onAuxClickAction(e, engine, a);
         });
 
@@ -444,6 +463,18 @@ function Popup(options, style){
         });
 
 
+    }
+
+    function _handleMiddleMouseDown(e, engine, a){
+        if(e.button !== 1)
+            return;
+
+        // Handle this before the activator's document-level mousedown listener
+        // hides the menu; auxclick may not be delivered once the menu is hidden.
+        e.preventDefault();
+        e.stopPropagation();
+        _onEnterAction(e, engine, a);
+        _onAuxClickAction(e, engine, a);
     }
 
 

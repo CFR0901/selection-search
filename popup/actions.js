@@ -89,17 +89,27 @@ function DefaultAction(popup, utils, options)
             evt.stopPropagation();
             if(engine.openall){
                 _clickSubmenu(engine);
-                return;
             }
+            return;
         }
+
+        if(engine.url.substr(0, 11) === "javascript:"){
+            evt.preventDefault();
+            evt.stopPropagation();
+            return;
+        }
+
+        _clickEngine(engine, true);
+        evt.preventDefault();
+        evt.stopPropagation();
     }
 
     function _clickSubmenu(engine){
         utils.openAllInSubmenu(engine, popup.getSelection());
     }
 
-    function _clickEngine(engine){
-        utils.openEngine(engine, popup.getSelection());
+    function _clickEngine(engine, forceNewTab){
+        utils.openEngine(engine, popup.getSelection(), forceNewTab);
     }
 
 
@@ -175,11 +185,13 @@ function DomainAction(popup, utils, options)
     }
 
     this.onAuxClick = function(evt, engine, anchorElement){
-        // Keep default behavior on middle click
+        _openUrl(engine, anchorElement.href, true);
+        evt.preventDefault();
+        evt.stopPropagation();
     }
 
-    function _openUrl(engine, url){
-        utils.openAllUrlsWithOptions(engine, [utils.createUrlWithOptions(engine, url)], popup.getSelection());
+    function _openUrl(engine, url, forceNewTab){
+        utils.openAllUrlsWithOptions(engine, [utils.createUrlWithOptions(engine, url)], popup.getSelection(), forceNewTab);
     }
 }
 

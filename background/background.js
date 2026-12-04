@@ -70,7 +70,7 @@ function openAllUrls(request, sendResponse, parent_tab){
 
         // If we open multiple urls, and the newtabs option is off, we open the first tab in the
         // current tab
-        if(i == 0 && !opt.newtab){
+        if(i == 0 && !opt.newtab && !request.force_new_tab){
             chrome.tabs.update({url: urls[i].url});
             continue;
         }
